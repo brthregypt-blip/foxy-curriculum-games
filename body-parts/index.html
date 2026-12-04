@@ -755,28 +755,28 @@ function mkOptions(correctOpt, wrongOpts){
 // ===== أجزاء الجسم (علوم) =====
 const Q = QuizScene({title:'أجزاء الجسم 🧍'});
 const PARTS = [
-  {p:'العين',pe:'👁️',f:'بنشوف'},
-  {p:'الودن',pe:'👂',f:'بنسمع'},
-  {p:'الأنف',pe:'👃',f:'بنشم'},
-  {p:'الشفايف',pe:'👄',f:'بنتكلم'},
-  {p:'الإيد',pe:'✋',f:'بنمسك'},
-  {p:'الرجل',pe:'🦵',f:'بنمشي'},
-  {p:'الشعر',pe:'💇',f:'بنغطي راسنا'},
-  {p:'السن',pe:'🦷',f:'بنقطع الأكل'}
+  {p:'العين',pe:'👁️',f:'نرى'},
+  {p:'الأذن',pe:'👂',f:'نسمع'},
+  {p:'الأنف',pe:'👃',f:'نشمّ'},
+  {p:'الشفاه',pe:'👄',f:'نتكلم'},
+  {p:'اليد',pe:'✋',f:'نمسك'},
+  {p:'الرجل',pe:'🦵',f:'نمشي'},
+  {p:'الشعر',pe:'💇',f:'نغطي رأسنا'},
+  {p:'السن',pe:'🦷',f:'نقطع الطعام'}
 ];
 function othersP(x, field, efield){ return shuffle(PARTS.filter(y=>y!==x)).slice(0,2).map(y=>({label:y[field], emoji:y[efield]})); }
 function mkName(x){ const m=mkOptions({label:x.p, emoji:x.pe}, othersP(x,'p','pe'));
-  return {lang:'ar', emoji:x.pe, q:'ده إيه في جسمنا؟', say:'ده إيه في جسمنا؟ '+x.p, options:m.options, correct:m.correct, prompt:'اختار الاسم الصح 👆'}; }
+  return {lang:'ar', emoji:x.pe, q:'ما هذا في جسمنا؟', say:'ما هذا في جسمنا؟ '+x.p, options:m.options, correct:m.correct, prompt:'اختر الاسم الصحيح 👆'}; }
 function mkFunc(x){ const m=mkOptions({label:x.p, emoji:x.pe}, othersP(x,'p','pe'));
-  const q='بإيه '+x.f+'؟';
-  return {lang:'ar', emoji:'🙋', q, say:q, options:m.options, correct:m.correct, prompt:'فكّر واختار 👆'}; }
+  const q='بماذا '+x.f+'؟';
+  return {lang:'ar', emoji:'🙋', q, say:q, options:m.options, correct:m.correct, prompt:'فكّر واختر 👆'}; }
 function mkUse(x){ const m=mkOptions({label:x.f, emoji:x.pe}, othersP(x,'f','pe'));
-  const q='بنعمل إيه بـ'+x.p+'؟';
-  return {lang:'ar', emoji:x.pe, q, say:q, options:m.options, correct:m.correct, prompt:'اختار الصح 👆'}; }
+  const q='ماذا نفعل بـ'+x.p+'؟';
+  return {lang:'ar', emoji:x.pe, q, say:q, options:m.options, correct:m.correct, prompt:'اختر الإجابة الصحيحة 👆'}; }
 const LEVELS=[shuffle(PARTS).map(x=>({t:'n',x})), shuffle(PARTS).map(x=>({t:'f',x})), shuffle(PARTS).map(x=>({t:'u',x}))];
 document.fonts.ready.then(()=>{ HUD.hideLoader(); Journey.start({gameId:'body-parts', title:'أجزاء الجسم', levels:LEVELS,
   onItem:(it)=> it.t==='n'? Q.show(mkName(it.x)) : it.t==='f'? Q.show(mkFunc(it.x)) : Q.show(mkUse(it.x)),
-  certLines:['لإنهاء لعبة أجزاء الجسم:','العين والودن والأنف والشفايف والإيد والرجل'], shareCaption:'🏆 شهادة إنجاز: خلّص لعبة «أجزاء الجسم» من منهج فوكسي!'}); });
+  certLines:['لإنهاء لعبة أجزاء الجسم:','العين والأذن والأنف والشفاه واليد والرجل'], shareCaption:'🏆 شهادة إنجاز: خلّص لعبة «أجزاء الجسم» من منهج فوكسي!'}); });
 </script>
 </body>
 </html>
